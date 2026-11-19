@@ -19,6 +19,9 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
   nseason <- df.tmb$nseason
   years <- df.tmb$years
 
+  # Ages are sorted numerically here (not alphabetically) so axes/legends stay
+  # in the correct order once there are 10+ age groups (e.g. "10" before "2")
+  age_levels <- as.character(df.tmb$age)
 
   surv <- df.tmb$Surveyobs
 
@@ -59,7 +62,8 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
     }
   }
 
-  surv.fit$age <- as.character(surv.fit$age)
+  surv.fit$age <- factor(as.character(surv.fit$age), levels = age_levels)
+  s.exp$age <- factor(s.exp$age, levels = age_levels)
 
 
   p1 <- ggplot2::ggplot(s.exp, ggplot2::aes(x = year, y = cpue, color = age)) +
@@ -99,7 +103,8 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
     }
   }
 
-  catch.fit$age <- as.character(catch.fit$age)
+  catch.fit$age <- factor(as.character(catch.fit$age), levels = age_levels)
+  c.exp$age <- factor(c.exp$age, levels = age_levels)
   c.exp$CatchN[c.exp$CatchN == 0] <- NA
   catch.fit$CatchN[catch.fit$CatchN == 0] <- NA
   catch.fit <- na.omit(catch.fit)
@@ -228,6 +233,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
     tidyr::pivot_longer(paste(df.tmb$age), names_to = "Age", values_to = "canum") #%>%
     # dplyr::group_by(Age, year) %>%
     # dplyr::summarise(catch = sum(canum, na.rm = TRUE))
+  catchdf.plot$Age <- factor(catchdf.plot$Age, levels = age_levels)
 
   p4 <- ggplot(catchdf.plot, ggplot2::aes(x = year, y = canum, fill = Age)) +
     geom_bar(position = "fill", stat = "identity") +
@@ -256,6 +262,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
     }
   }
   wdf.p <- wdf %>% tidyr::pivot_longer(paste(df.tmb$age), names_to = "Age", values_to = "weca")
+  wdf.p$Age <- factor(wdf.p$Age, levels = age_levels)
 
   p5 <- ggplot(wdf.p, ggplot2::aes(x = year, y = weca * 1000, col = Age)) +
     ggplot2::geom_line() +
@@ -283,6 +290,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
     }
   }
   Mdf.p <- Mdf %>% tidyr::pivot_longer(paste(df.tmb$age), names_to = "Age", values_to = "M")
+  Mdf.p$Age <- factor(Mdf.p$Age, levels = age_levels)
 
   pM <- ggplot(Mdf.p, ggplot2::aes(x = year, y = M, col = Age)) +
     ggplot2::geom_line() +
@@ -299,6 +307,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
   Matdf$year <- c(df.tmb$years, max(years) + 1)
 
   Mdf.p <- Matdf %>% tidyr::pivot_longer(paste(df.tmb$age), names_to = "Age", values_to = "M")
+  Mdf.p$Age <- factor(Mdf.p$Age, levels = age_levels)
 
   pMat <- ggplot(Mdf.p, ggplot2::aes(x = year, y = M, col = Age)) +
     ggplot2::geom_line() +
@@ -316,7 +325,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
   ss <- c(round(range(abs(CR$ResidCatch))[1]), max(abs(CR$ResidCatch)) * 1.5)
 
 
-  p6 <- ggplot(CR, ggplot2::aes(x = years, y = as.character(ages), color = factor(col))) +
+  p6 <- ggplot(CR, ggplot2::aes(x = years, y = factor(ages, levels = sort(unique(ages))), color = factor(col))) +
     ggplot2::geom_point(ggplot2::aes(size = abs(ResidCatch)), alpha = .3) +
     facet_wrap(~season, nrow = df.tmb$nseason) +
     theme_classic() +
@@ -329,7 +338,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
   ss <- c(round(range(abs(CR$ResidCatch))[1]), max(abs(CR$ResidCatch)) * 1.2)
 
 
-  p7 <- ggplot(CR, ggplot2::aes(x = years, y = as.character(ages), color = factor(col))) +
+  p7 <- ggplot(CR, ggplot2::aes(x = years, y = factor(ages, levels = sort(unique(ages))), color = factor(col))) +
     ggplot2::geom_point(ggplot2::aes(size = abs(ResidCatch) / SD), alpha = .3) +
     facet_wrap(~season, nrow = df.tmb$nseason) +
     theme_classic() +
@@ -353,7 +362,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
   ss <- c(round(range(abs(SR$ResidSurvey))[1]), max(abs(SR$ResidSurvey)) * 3)
 
 
-  p8 <- ggplot(SR, ggplot2::aes(x = years, y = as.character(ages), color = factor(col))) +
+  p8 <- ggplot(SR, ggplot2::aes(x = years, y = factor(ages, levels = sort(unique(ages))), color = factor(col))) +
     ggplot2::geom_point(ggplot2::aes(size = abs(ResidSurvey)), alpha = .3) +
     facet_wrap(~survey, nrow = df.tmb$nsurvey) +
     theme_classic() +
@@ -362,7 +371,7 @@ plotDiagnostics <- function(df.tmb, sas, mr = NULL) {
     ggplot2::labs(title = "survey residuals") +
     ggplot2::scale_y_discrete("age")
 
-  p9 <- ggplot(SR, ggplot2::aes(x = years, y = as.character(ages), color = factor(col))) +
+  p9 <- ggplot(SR, ggplot2::aes(x = years, y = factor(ages, levels = sort(unique(ages))), color = factor(col))) +
     ggplot2::geom_point(ggplot2::aes(size = abs(ResidSurvey) / SD), alpha = .3) +
     facet_wrap(~survey, nrow = df.tmb$nsurvey) +
     theme_classic() +

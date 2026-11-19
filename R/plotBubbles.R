@@ -51,7 +51,7 @@ plotBubbles <- function(sas, CVscale = TRUE) {
   ss <- c(round(range(abs(dat.plot$residual))[1]), max(abs(dat.plot$residual)) * 1.5)
 
   if (CVscale == TRUE) {
-    p <- ggplot(dat.plot, ggplot2::aes(x = years, y = as.character(ages), color = factor(col))) +
+    p <- ggplot(dat.plot, ggplot2::aes(x = years, y = factor(ages, levels = sort(unique(ages))), color = factor(col))) +
       ggplot2::geom_point(ggplot2::aes(size = abs(residual) / SD), alpha = .3) +
       facet_wrap(~fleet) +
       theme_classic() +
@@ -62,7 +62,7 @@ plotBubbles <- function(sas, CVscale = TRUE) {
       theme(legend.title = element_blank(), legend.position = "top") +
       ggplot2::labs(title = "Residuals", subtitle = "(log(obs) - log(estimated)")
   } else {
-    p <- ggplot(dat.plot, ggplot2::aes(x = years, y = as.character(ages), color = factor(col))) +
+    p <- ggplot(dat.plot, ggplot2::aes(x = years, y = factor(ages, levels = sort(unique(ages))), color = factor(col))) +
       ggplot2::geom_point(ggplot2::aes(size = abs(residual)), alpha = .3) +
       facet_wrap(~fleet) +
       theme_classic() + # ggplot2::scale_size(range = ss)+
