@@ -40,13 +40,11 @@ getTAC <- function(df.tmb = NULL,
   Rold <- getR(df.tmb, sas)#[-df.tmb$nyears+1,]
 
   if(is.null(avg_R)){
-    R.index <- df.tmb$years
-  }else{
-    R.index <- df.tmb$years[(df.tmb$nyears-avg_R+1):df.tmb$nyears]
+    avg_R <- df.tmb$years
   }
 
   if(recruitment == 'mean'){
-    N_temp[1] <- log(exp(mean(log(Rold$R[Rold$years %in% R.index]), na.rm = TRUE)))
+    N_temp[1] <- log(exp(mean(log(Rold$R[Rold$years %in% avg_R]), na.rm = TRUE)))
   }
 
   if(recruitment == 'BH_env'){
