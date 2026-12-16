@@ -79,7 +79,7 @@
 #' @param beta_env Numeric or \code{NULL}. Coefficient(s) for the environmental
 #'   effect in \code{BH_env}. Required when \code{recruitment == "BH_env"}.
 #' @param Fminage Integer. Minimum age fished (selectivity forced to 0 below this).
-#' @param Fmaxage Integer. Maximum age fished (selectivity forced to 0 above this).
+#' @param Fmaxage Integer. Last age with its own fishing selectivity. Ages above \code{Fmaxage} are still fished and share the selectivity of \code{Fmaxage}.
 #' @param Qminage Integer vector length \code{nsurvey}. Minimum age selected by each survey.
 #' @param Qmaxage Integer vector length \code{nsurvey}. Maximum age selected by each survey.
 #' @param seed Integer or \code{NA}. RNG seed. If \code{NA}, a random seed is drawn.
@@ -260,7 +260,10 @@ sim_OM_parameters <- function(nseason = 1,
 
   sel <- 1/(1+exp(-gamma_sel*(age-tau_sel)))
   sel[age < Fminage] <- 0
-  sel[age > Fmaxage] <- 0
+  # Ages above Fmaxage share the selectivity of Fmaxage (plateau), as in the estimation model
+  if(any(age > Fmaxage) && any(age == Fmaxage)){
+    sel[age > Fmaxage] <- sel[age == Fmaxage]
+  }
 
   # Survey selectvitiy
 

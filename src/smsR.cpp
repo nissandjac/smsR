@@ -46,7 +46,7 @@ Type objective_function<Type>::operator() ()
   //DATA_INTEGER(nMext); // Number of unique age groupings for external predator s
   DATA_INTEGER(recseason); // Season where recruitment occurs
   DATA_INTEGER(Fminage);
-  DATA_INTEGER(Fmaxage); // Max age to fish
+  DATA_INTEGER(Fmaxage); // Last age with its own F selectivity parameter; older ages share it (not a cutoff)
   DATA_INTEGER(useEffort); // use effort or estimate F
   DATA_INTEGER(useBlocks); // Use blocks for species selectivity?
   DATA_INTEGER(estimateCreep); // Bolean, estimate creep from effort data

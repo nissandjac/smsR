@@ -18,7 +18,7 @@
 #' @param Fbarage Vector of ages used to calculate the mean fishing mortality (`Fbar`).
 #' @param recseason Season in which recruitment occurs.
 #' @param Fminage Minimum age used to calculate fishing mortality (`F`).
-#' @param Fmaxage Maximum age used to calculate fishing mortality (`F`).
+#' @param Fmaxage Last age with its own fishing selectivity parameter. Ages above `Fmaxage` are still fished and share the selectivity of `Fmaxage`.
 #' @param Qminage Minimum age included in the survey data.
 #' @param Qmaxage Maximum age included in the survey data.
 #' @param Qlastage Last age with unique survey selectivity.

@@ -146,10 +146,6 @@ OM_to_smsR <- function(OM,
   catchSD <- rep(list(df$Fminage), nseason)
 
 
-  # Get the actual Fmaxage
-  Fmaxage <- min(df$age[df$Fsel > .95])
-  Qlastage <- min(df$age[df$Fsel > .95])
-
   betaSR <- min(OM$SSB[OM$R.save > median(OM$R.save)]) # lowest SSB with R > median
 
   #
@@ -172,7 +168,7 @@ OM_to_smsR <- function(OM,
                             Fbarage = df$Fbarage,
                             recseason = df$rseason,
                             Fminage = df$Fminage,
-                            Fmaxage = Fmaxage,
+                            Fmaxage = df$Fmaxage,
                             Qminage = df$Qminage,
                             Qmaxage = df$Qmaxage,
                             Qlastage = df$Qmaxage,

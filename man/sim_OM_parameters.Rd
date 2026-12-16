@@ -180,7 +180,7 @@ effect in \code{BH_env}. Required when \code{recruitment == "BH_env"}.}
 
 \item{Fminage}{Integer. Minimum age fished (selectivity forced to 0 below this).}
 
-\item{Fmaxage}{Integer. Maximum age fished (selectivity forced to 0 above this).}
+\item{Fmaxage}{Integer. Last age with its own fishing selectivity. Ages above \code{Fmaxage} are still fished and share the selectivity of \code{Fmaxage}.}
 
 \item{Qminage}{Integer vector length \code{nsurvey}. Minimum age selected by each survey.}
 

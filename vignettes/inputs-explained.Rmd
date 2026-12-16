@@ -113,7 +113,7 @@ Key arguments to `get_TMB_parameters()` (abbreviated list):
 - **`ages`**: integer vector of modeled ages (e.g. 0:4)  
 - **`recseason`**: season index where **recruitment** occurs  
 - **`CminageSeason`**: minimum age per season for catch likelihood  
-- **`Fmaxage`**: maximum age included in fishing mortality calc  
+- **`Fmaxage`**: last age with its own fishing selectivity; older ages share it
 - **`Qminage`, `Qmaxage`**: survey selectivity age bounds per index  
 - **`Fbarage`**: low/high ages for **Fbar**  
 - **`effort`**: optional effort time series  

@@ -102,7 +102,7 @@ get_TMB_parameters(
 
 \item{Fminage}{Minimum age used to calculate fishing mortality (`F`).}
 
-\item{Fmaxage}{Maximum age used to calculate fishing mortality (`F`).}
+\item{Fmaxage}{Last age with its own fishing selectivity parameter. Ages above `Fmaxage` are still fished and share the selectivity of `Fmaxage`.}
 
 \item{Qminage}{Minimum age included in the survey data.}
 
