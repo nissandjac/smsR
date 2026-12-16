@@ -68,7 +68,7 @@ getTAC <- function(df.tmb = NULL,
 
     Fsel <- getF(df.tmb, sas)
     Fsel <- Fsel$F0[Fsel$years == max(df.tmb$years)]
-    Fsel[df.tmb$age < df.tmb$Fminage & df.tmb$age > df.tmb$Fmaxage] <- 0
+    Fsel[df.tmb$age < df.tmb$Fminage | df.tmb$age > df.tmb$Fmaxage] <- 0
 
     Fsel <- (Fsel/mean(Fsel[(df.tmb$Fbarage[1]:df.tmb$Fbarage[2]+1)])) # Scale selectivity to Fbar
   }else{
@@ -79,7 +79,7 @@ getTAC <- function(df.tmb = NULL,
 
     Fsel <- getF(df.tmb, sas)
     Fsel <- matrix(Fsel$F0[Fsel$years == max(df.tmb$years)], nrow = df.tmb$nage, ncol = df.tmb$nseason)
-    Fsel[df.tmb$age < df.tmb$Fminage & df.tmb$age > df.tmb$Fmaxage] <- 0
+    Fsel[df.tmb$age < df.tmb$Fminage | df.tmb$age > df.tmb$Fmaxage] <- 0
 
 
     Fsel <- (Fsel/mean(rowSums(Fsel)[(df.tmb$Fbarage[1]:df.tmb$Fbarage[2])+1])) # Scale selectivity to Fbar
@@ -131,7 +131,7 @@ getTAC <- function(df.tmb = NULL,
 
     Fsel <- getF(df.tmb, sas)
     Fsel <- matrix(Fsel$F0[Fsel$years == max(df.tmb$years)], nrow = df.tmb$nage, ncol = df.tmb$nseason)
-    Fsel[df.tmb$age < df.tmb$Fminage & df.tmb$age > df.tmb$Fmaxage] <- 0
+    Fsel[df.tmb$age < df.tmb$Fminage | df.tmb$age > df.tmb$Fmaxage] <- 0
 
     fc <- forecast.sms(df.tmb, N_current, Fsel)
     Fmsy  <- NA
@@ -446,7 +446,7 @@ getForecastTable <- function(df.tmb,
   if(df.tmb$nseason == 1){
     Fsel <- getF(df.tmb, sas)
     Fsel <- Fsel$F0[Fsel$years == max(df.tmb$years)]
-    Fsel[df.tmb$age < df.tmb$Fminage & df.tmb$age > df.tmb$Fmaxage] <- 0
+    Fsel[df.tmb$age < df.tmb$Fminage | df.tmb$age > df.tmb$Fmaxage] <- 0
 
     Fsel <- (Fsel/mean(Fsel[(df.tmb$Fbarage[1]:df.tmb$Fbarage[2])+1])) # Scale selectivity to Fbar
   }else{
@@ -651,8 +651,3 @@ return(list(Forecastval = df.fut,
             Forecast = df.out,
             N_current = N_current))
 }
-
-
-
-
-
